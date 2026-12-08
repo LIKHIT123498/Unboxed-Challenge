@@ -1,0 +1,272 @@
+:root {
+  --bg-blue:navy;
+  --accent-yellow: #ffd43b;
+  --text-white: #ffffff;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--bg-blue);
+  color: var(--text-white);
+  font-family: "Inter", Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.page-wrapper {
+  background-color: var(--bg-blue);
+  width: 100%;
+  overflow-x: hidden;
+}
+
+/* Header & Navigation */
+.site-header {
+  padding: 28px 48px 0;
+}
+
+.site-nav {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+}
+
+.nav-links {
+  gap: 28px;
+}
+
+.nav-item-link {
+  color: var(--text-white);
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  transition: opacity 0.2s ease;
+}
+
+.nav-item-link:hover,
+.nav-item-link:focus-visible {
+  color: var(--text-white);
+  opacity: 0.78;
+  outline: none;
+}
+
+.paris-clock {
+  position: absolute;
+  right: 48px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-white);
+  font-size: 15.5px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Main Hero */
+.hero-section {
+  padding: 24px 24px 36px;
+}
+
+.hero-stack {
+  width: 100%;
+  max-width: 960px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero-title {
+  color: var(--accent-yellow);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: clamp(2.35rem, 4.6vw, 3.25rem);
+  line-height: 1.05;
+  letter-spacing: 0.025em;
+  margin: 0;
+}
+
+.hero-title--top {
+  margin-bottom: 18px;
+}
+
+.hero-title--bottom {
+  margin-top: 20px;
+}
+
+/* Middle 3-column grid keeps image dead-center regardless of caption widths */
+.hero-middle {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 210px 1fr;
+  align-items: center;
+  column-gap: 44px;
+}
+
+.side-caption {
+  color: var(--text-white);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.005em;
+  white-space: nowrap;
+}
+
+.side-caption--left {
+  justify-self: end;
+  text-align: right;
+}
+
+.side-caption--right {
+  justify-self: start;
+  text-align: left;
+}
+
+/* Slideshow Frame */
+.slideshow-frame {
+  position: relative;
+  width: 210px;
+  height: 228px;
+  overflow: hidden;
+  background-color: var(--bg-blue);
+  justify-self: center;
+}
+
+.slide-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  z-index: 0;
+  opacity: 0;
+  pointer-events: none;
+  will-change: clip-path;
+}
+
+/* Previous slide stays solid underneath incoming slide to avoid flicker */
+.slide-img.is-under {
+  z-index: 1;
+  opacity: 1;
+  clip-path: polygon(0% 100%, 0% 0%, 100% 0%, 100% 0%, 100% 100%);
+}
+
+/* Active slide reveals diagonally from bottom-left (0,100) to top-right (100,0) */
+.slide-img.is-active {
+  z-index: 2;
+  opacity: 1;
+  animation: diagonalReveal 700ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes diagonalReveal {
+  0% {
+    clip-path: polygon(0% 100%, 0% 100%, 0% 100%, 0% 100%, 0% 100%);
+  }
+  50% {
+    clip-path: polygon(0% 100%, 0% 0%, 0% 0%, 100% 100%, 100% 100%);
+  }
+  100% {
+    clip-path: polygon(0% 100%, 0% 0%, 100% 0%, 100% 0%, 100% 100%);
+  }
+}
+
+/* Tablet Adjustments */
+@media (max-width: 991.98px) {
+  .site-header {
+    padding: 24px 28px 0;
+  }
+
+  .paris-clock {
+    right: 12px;
+  }
+
+  .hero-middle {
+    column-gap: 28px;
+  }
+
+  .side-caption {
+    font-size: 15.5px;
+  }
+}
+
+/* Mobile Adjustments */
+@media (max-width: 767.98px) {
+  .site-header {
+    padding: 20px 16px 0;
+  }
+
+  .site-nav {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .nav-links {
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+
+  .nav-item-link {
+    font-size: 14.5px;
+  }
+
+  .paris-clock {
+    position: static;
+    transform: none;
+    font-size: 14px;
+    opacity: 0.92;
+  }
+
+  .hero-title {
+    font-size: clamp(2rem, 9vw, 2.65rem);
+  }
+
+  .hero-title--top {
+    margin-bottom: 16px;
+  }
+
+  .hero-title--bottom {
+    margin-top: 16px;
+  }
+
+  .hero-middle {
+    grid-template-columns: 1fr;
+    row-gap: 14px;
+    column-gap: 0;
+  }
+
+  .slideshow-frame {
+    order: 1;
+    width: 196px;
+    height: 213px;
+  }
+
+  .side-caption--left {
+    order: 2;
+    justify-self: center;
+    text-align: center;
+  }
+
+  .side-caption--right {
+    order: 3;
+    justify-self: center;
+    text-align: center;
+  }
+
+  .side-caption {
+    font-size: 15px;
+  }
+}

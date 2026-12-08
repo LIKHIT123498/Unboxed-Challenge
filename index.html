@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DISTINCT — Beyond the Surface</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+    crossorigin="anonymous"
+  >
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-wrapper d-flex flex-column min-vh-100">
+    <!-- Top Navigation Bar -->
+    <header class="site-header container-fluid">
+      <nav class="site-nav" aria-label="Primary navigation">
+        <ul class="nav-links list-unstyled d-flex align-items-center justify-content-center mb-0">
+          <li><a href="#work" class="nav-item-link">Work</a></li>
+          <li><a href="#activity" class="nav-item-link">Activity</a></li>
+          <li><a href="#about" class="nav-item-link">About</a></li>
+          <li><a href="#contact" class="nav-item-link">Contact</a></li>
+        </ul>
+
+        <div class="paris-clock" id="parisClock" aria-label="Current time in Paris">
+          --:-- Paris
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main Hero Section -->
+    <main class="hero-section d-flex flex-grow-1 align-items-center justify-content-center">
+      <div class="hero-stack text-center">
+        <h1 class="hero-title hero-title--top">DISTINCT</h1>
+
+        <div class="hero-middle">
+          <p class="side-caption side-caption--left mb-0">Beyond the Surface</p>
+
+          <div class="slideshow-frame" id="slideshowFrame" aria-live="off">
+            <img
+              src="assets/nurse.jpg"
+              alt="Female nurse wearing a pink medical uniform cropped below the neck"
+              class="slide-img"
+              loading="eager"
+              decoding="async"
+            >
+            <img
+              src="assets/astronaut.jpg"
+              alt="Astronaut wearing a space helmet standing on the surface of the moon"
+              class="slide-img"
+              loading="eager"
+              decoding="async"
+            >
+            <img
+              src="assets/christmas-globe.jpg"
+              alt="Transparent Christmas snow globe with a decorated Christmas tree inside"
+              class="slide-img"
+              loading="eager"
+              decoding="async"
+            >
+            <img
+              src="assets/blue-flag.jpg"
+              alt="Blue flag featuring large white capital letters MARS"
+              class="slide-img"
+              loading="eager"
+              decoding="async"
+            >
+            <img
+              src="assets/vision-pro.jpg"
+              alt="Person wearing a white Apple Vision Pro mixed-reality headset"
+              class="slide-img"
+              loading="eager"
+              decoding="async"
+            >
+          </div>
+
+          <p class="side-caption side-caption--right mb-0">In-depth branding</p>
+        </div>
+
+        <h2 class="hero-title hero-title--bottom">STARTS DEEP</h2>
+      </div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
